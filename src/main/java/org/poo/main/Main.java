@@ -1,11 +1,17 @@
 package org.poo.main;
 
+import java.util.ArrayList;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectWriter;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import org.poo.checker.Checker;
 import org.poo.checker.CheckerConstants;
+import org.poo.fileio.CommandInput;
 import org.poo.fileio.ObjectInput;
+import org.poo.fileio.UserInput;
+import org.poo.user.User;
+import org.poo.generator.Generator;
+import org.poo.commands.*;
 
 import java.io.File;
 import java.io.IOException;
@@ -71,8 +77,20 @@ public final class Main {
         ObjectMapper objectMapper = new ObjectMapper();
         File file = new File(CheckerConstants.TESTS_PATH + filePath1);
         ObjectInput inputData = objectMapper.readValue(file, ObjectInput.class);
+        ArrayList<User> users = new ArrayList<>();
+        for (UserInput userInput : inputData.getUsers()) {
+            users.add(Generator.generateUser(userInput.getFirstName(), userInput.getLastName(), userInput.getEmail()));
+        }
 
         ArrayNode output = objectMapper.createArrayNode();
+
+        CommandFactory cmdFactory = new CommandFactory();
+        for (CommandInput commandInput : inputData.getCommands()) {
+            Command command = cmdFactory.getCommand(output, objectMapper, commandInput, users);
+            if (command != null) {
+                command.execute();
+            }
+        }
 
         /*
          * TODO Implement your function here
