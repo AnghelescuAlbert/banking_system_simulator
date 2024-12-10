@@ -1,0 +1,100 @@
+package org.poo.transactions;
+
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Data
+@NoArgsConstructor
+
+public class TransactionInput {
+    private String transactionType;
+    private int timestamp;
+    private String description;
+    private String senderIBAN;
+    private String receiverIBAN;
+    private String amount;
+    private String transferType;
+    private String card;
+    private String cardHolder;
+    private String account;
+    private String commerciant;
+
+    public static class TransactionInputBuilder {
+        private String transactionType;
+        private int timestamp;
+        private String description;
+        private String senderIBAN;
+        private String receiverIBAN;
+        private String amount;
+        private String transferType;
+        private String card;
+        private String cardHolder;
+        private String account;
+        private String commerciant;
+
+        public TransactionInputBuilder(String transactionType, int timestamp, String description) {
+            this.transactionType = transactionType;
+            this.timestamp = timestamp;
+            this.description = description;
+        }
+
+        public TransactionInputBuilder setSenderIBAN(String senderIBAN) {
+            this.senderIBAN = senderIBAN;
+            return this;
+        }
+
+        public TransactionInputBuilder setReceiverIBAN(String receiverIBAN) {
+            this.receiverIBAN = receiverIBAN;
+            return this;
+        }
+
+        public TransactionInputBuilder setAmount(String amount) {
+            this.amount = amount;
+            return this;
+        }
+
+        public TransactionInputBuilder setTransferType(String transferType) {
+            this.transferType = transferType;
+            return this;
+        }
+
+        public TransactionInputBuilder setCardHolder(String cardHolder) {
+            this.cardHolder = cardHolder;
+            return this;
+        }
+
+        public TransactionInputBuilder setAccount(String account) {
+            this.account = account;
+            return this;
+        }
+
+        public TransactionInputBuilder setCard(String card) {
+            this.card = card;
+            return this;
+        }
+
+        public TransactionInputBuilder setCommerciant(String commerciant) {
+            this.commerciant = commerciant;
+            return this;
+        }
+
+        public TransactionInput build() {
+            return new TransactionInput(this);
+        }
+    }
+
+    private TransactionInput(TransactionInputBuilder builder) {
+        this.transactionType = builder.transactionType;
+        this.timestamp = builder.timestamp;
+        this.description = builder.description;
+        this.senderIBAN = builder.senderIBAN;
+        this.receiverIBAN = builder.receiverIBAN;
+        this.amount = builder.amount;
+        this.transferType = builder.transferType;
+        this.card = builder.card;
+        this.cardHolder = builder.cardHolder;
+        this.account = builder.account;
+        this.commerciant = builder.commerciant;
+    }
+}

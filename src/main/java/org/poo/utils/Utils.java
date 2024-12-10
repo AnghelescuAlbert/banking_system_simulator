@@ -33,7 +33,6 @@ public final class Utils {
         for (int i = 0; i < DIGIT_GENERATION; i++) {
             sb.append(ibanRandom.nextInt(DIGIT_BOUND));
         }
-
         return sb.toString();
     }
 
@@ -47,7 +46,6 @@ public final class Utils {
         for (int i = 0; i < DIGIT_GENERATION; i++) {
             sb.append(cardRandom.nextInt(DIGIT_BOUND));
         }
-
         return sb.toString();
     }
 

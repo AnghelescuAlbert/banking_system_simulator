@@ -7,15 +7,17 @@ import com.fasterxml.jackson.databind.node.ArrayNode;
 
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.poo.accounts.Account;
+import org.poo.accounts.AccountFactory;
 import org.poo.generator.Generator;
+import org.poo.transactions.*;
 import org.poo.user.User;
 import java.util.ArrayList;
 import org.poo.fileio.CommandInput;
 import org.poo.utils.Utils;
 
 public class AddAccount implements Command {
-    private ArrayList<User> users;
-    private CommandInput commandInput;
+    private final ArrayList<User> users;
+    private final CommandInput commandInput;
 
     public AddAccount(CommandInput commandInput, ArrayList<User> users) {
         this.users = users;
@@ -25,12 +27,16 @@ public class AddAccount implements Command {
     @Override
     public void execute() {
         String iban = Utils.generateIBAN();
-        Account account = Generator.generateAccount(commandInput.getAccountType(), iban, 0,
+        Account account = AccountFactory.createAccount(commandInput.getAccountType(), iban, 0,
                 commandInput.getCurrency());
 
         for (User user : users) {
             if (user.getEmail().equals(commandInput.getEmail())) {
                 user.addAccount(account);
+                TransactionInput input = new TransactionInput.TransactionInputBuilder(commandInput.getCommand(),
+                        commandInput.getTimestamp(), "New account created").build();
+                Transaction transaction = TransactionFactory.generateTransaction(input);
+                user.addTransaction(transaction);
                 break;
             }
         }

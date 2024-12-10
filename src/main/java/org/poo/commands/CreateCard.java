@@ -3,29 +3,39 @@ package org.poo.commands;
 import org.poo.accounts.Account;
 import org.poo.accounts.Card;
 import org.poo.fileio.CommandInput;
+import org.poo.transactions.TransactionFactory;
+import org.poo.transactions.TransactionInput;
 import org.poo.user.User;
 import org.poo.utils.Utils;
 
 import java.util.ArrayList;
 
 public class CreateCard implements Command {
-    private CommandInput commandInput;
-    private ArrayList<User> users;
+    private final CommandInput commandInput;
+    private final boolean isOneTimeCard;
+    private final ArrayList<User> users;
 
-    public CreateCard(CommandInput commandInput, ArrayList<User> users) {
+    public CreateCard(CommandInput commandInput, ArrayList<User> users,boolean isOneTimeCard) {
         this.commandInput = commandInput;
+        this.isOneTimeCard = isOneTimeCard;
         this.users = users;
     }
 
     @Override
     public void execute() {
+        Card card = new Card(Utils.generateCardNumber(), "active", isOneTimeCard);
         for (User user : users) {
-            for (Account account : user.getAccounts()) {
-                if (account.getIBAN().equals(commandInput.getAccount())) {
-                    Card card = new Card(Utils.generateCardNumber(), "active");
-                    account.addCard(card);
-                    break;
-                }
+            Account account = user.getAccount(commandInput.getAccount());
+            if (account != null) {
+                account.addCard(card);
+                TransactionInput input = new TransactionInput.TransactionInputBuilder(commandInput.getCommand(),
+                        commandInput.getTimestamp(), "New card created")
+                        .setCard(card.getCardNumber())
+                        .setCardHolder(user.getEmail())
+                        .setAccount(account.getIBAN())
+                        .build();
+                user.addTransaction(TransactionFactory.generateTransaction(input));
+                return;
             }
         }
     }

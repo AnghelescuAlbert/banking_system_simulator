@@ -1,0 +1,38 @@
+package org.poo;
+
+import org.jgrapht.Graph;
+import org.jgrapht.graph.DefaultDirectedGraph;
+import org.jgrapht.graph.DefaultDirectedWeightedGraph;
+import org.jgrapht.graph.DefaultWeightedEdge;
+import org.jgrapht.graph.SimpleDirectedWeightedGraph;
+import org.jgrapht.alg.shortestpath.DijkstraShortestPath;
+
+public class ExchangeRateGraph {
+    private final Graph<String, DefaultWeightedEdge> graph;
+
+    public ExchangeRateGraph() {
+        this.graph = new SimpleDirectedWeightedGraph<>(DefaultWeightedEdge.class);
+    }
+
+    public void addExchangeRate(String from, String to, double rate) {
+        graph.addVertex(from);
+        graph.addVertex(to);
+
+        if (!graph.containsEdge(from, to)) {
+            graph.setEdgeWeight(graph.addEdge(from, to), rate);
+        }
+
+        if (!graph.containsEdge(to, from)) {
+            graph.setEdgeWeight(graph.addEdge(to, from), 1 / rate);
+        }
+    }
+
+    public Double getExchangeRate(String from, String to) {
+        if (!graph.containsVertex(from) || !graph.containsVertex(to)) {
+            return null;
+        }
+        DijkstraShortestPath<String, DefaultWeightedEdge> dijkstra = new DijkstraShortestPath<>(graph);
+        double rate = dijkstra.getPathWeight(from, to);
+        return rate == Double.POSITIVE_INFINITY ? null : rate;
+    }
+}

@@ -1,21 +1,21 @@
-package org.poo.commands;
+package org.poo.commands.debug;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.ObjectWriter;
 import com.fasterxml.jackson.databind.node.ArrayNode;
-
 import com.fasterxml.jackson.databind.node.ObjectNode;
+
+import org.poo.commands.Command;
 import org.poo.user.User;
 import java.util.ArrayList;
 import org.poo.fileio.CommandInput;
 
 public class PrintUsers implements Command {
-    private String commandName;
-    private int timestamp;
-    private ArrayList<User> users;
-    ArrayNode output;
-    ObjectMapper objectMapper;
+    private final String commandName;
+    private final int timestamp;
+    private final ArrayList<User> users;
+    private final ArrayNode output;
+    private final ObjectMapper objectMapper;
 
     public PrintUsers(ArrayNode output, ObjectMapper objectMapper,
                       CommandInput commandInput, ArrayList<User> users) {

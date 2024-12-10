@@ -4,14 +4,14 @@ import java.util.ArrayList;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectWriter;
 import com.fasterxml.jackson.databind.node.ArrayNode;
+import org.poo.ExchangeRateGraph;
 import org.poo.checker.Checker;
 import org.poo.checker.CheckerConstants;
-import org.poo.fileio.CommandInput;
-import org.poo.fileio.ObjectInput;
-import org.poo.fileio.UserInput;
+import org.poo.fileio.*;
 import org.poo.user.User;
 import org.poo.generator.Generator;
 import org.poo.commands.*;
+import org.poo.utils.Utils;
 
 import java.io.File;
 import java.io.IOException;
@@ -75,18 +75,28 @@ public final class Main {
     public static void action(final String filePath1,
                               final String filePath2) throws IOException {
         ObjectMapper objectMapper = new ObjectMapper();
-        File file = new File(CheckerConstants.TESTS_PATH + filePath1);
-        ObjectInput inputData = objectMapper.readValue(file, ObjectInput.class);
-        ArrayList<User> users = new ArrayList<>();
-        for (UserInput userInput : inputData.getUsers()) {
-            users.add(Generator.generateUser(userInput.getFirstName(), userInput.getLastName(), userInput.getEmail()));
-        }
 
+        File file = new File(CheckerConstants.TESTS_PATH + filePath1);
+
+        ObjectInput inputData = objectMapper.readValue(file, ObjectInput.class);
+
+        ArrayList<User> users = new ArrayList<>();
+
+        for (UserInput userInput : inputData.getUsers()) {
+            users.add(Generator.generateUser(userInput.getFirstName(), userInput.getLastName(),
+                    userInput.getEmail()));
+        }
         ArrayNode output = objectMapper.createArrayNode();
+
+        ExchangeRateGraph graph = new ExchangeRateGraph();
+
+        for (ExchangeInput exchangeInput : inputData.getExchangeRates()) {
+            graph.addExchangeRate(exchangeInput.getFrom(), exchangeInput.getTo(), exchangeInput.getRate());
+        }
 
         CommandFactory cmdFactory = new CommandFactory();
         for (CommandInput commandInput : inputData.getCommands()) {
-            Command command = cmdFactory.getCommand(output, objectMapper, commandInput, users);
+            Command command = cmdFactory.getCommand(output, objectMapper, commandInput, users, graph);
             if (command != null) {
                 command.execute();
             }
@@ -110,7 +120,7 @@ public final class Main {
          * output.add(objectNode);
          *
          */
-
+        Utils.resetRandom();
         ObjectWriter objectWriter = objectMapper.writerWithDefaultPrettyPrinter();
         objectWriter.writeValue(new File(filePath2), output);
     }

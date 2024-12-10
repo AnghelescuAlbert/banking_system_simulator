@@ -2,9 +2,14 @@ package org.poo.user;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ArrayNode;
 import org.poo.accounts.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.poo.transactions.Transaction;
 
 @Data
 @NoArgsConstructor
@@ -13,9 +18,33 @@ public class User {
     private String lastName;
     private String email;
     private List<Account> accounts;
+    @JsonIgnore
+    private List<Transaction> transactions;
 
     public void addAccount(Account account) {
         accounts.add(account);
+    }
+
+    public boolean removeAccount(String IBAN) {
+        for (Account account : accounts) {
+            if (account.getIBAN().equals(IBAN)) {
+                return accounts.remove(account);
+            }
+        }
+        return false;
+    }
+
+    public Account getAccount(String IBAN) {
+        for (Account account : accounts) {
+            if (account.getIBAN().equals(IBAN)) {
+                return account;
+            }
+        }
+        return null;
+    }
+
+    public void addTransaction(Transaction transaction) {
+        transactions.add(transaction);
     }
 
     public static class UserBuilder {
@@ -45,6 +74,7 @@ public class User {
         this.lastName = builder.lastName;
         this.email = builder.email;
         this.accounts = builder.accounts;
+        this.transactions = new ArrayList<>();
     }
 
 }
