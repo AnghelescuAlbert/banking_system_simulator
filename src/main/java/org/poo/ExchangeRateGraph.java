@@ -1,8 +1,7 @@
 package org.poo;
 
 import org.jgrapht.Graph;
-import org.jgrapht.graph.DefaultDirectedGraph;
-import org.jgrapht.graph.DefaultDirectedWeightedGraph;
+import org.jgrapht.GraphPath;
 import org.jgrapht.graph.DefaultWeightedEdge;
 import org.jgrapht.graph.SimpleDirectedWeightedGraph;
 import org.jgrapht.alg.shortestpath.DijkstraShortestPath;
@@ -32,7 +31,12 @@ public class ExchangeRateGraph {
             return null;
         }
         DijkstraShortestPath<String, DefaultWeightedEdge> dijkstra = new DijkstraShortestPath<>(graph);
-        double rate = dijkstra.getPathWeight(from, to);
+        GraphPath<String, DefaultWeightedEdge> path = dijkstra.getPath(from, to);
+
+        double rate = 1;
+        for (DefaultWeightedEdge edge : path.getEdgeList()) {
+            rate *= graph.getEdgeWeight(edge);
+        }
         return rate == Double.POSITIVE_INFINITY ? null : rate;
     }
 }

@@ -1,5 +1,10 @@
 package org.poo.transactions;
 
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@NoArgsConstructor
 public class CreateCard extends Transaction {
     private String card;
     private String cardHolder;

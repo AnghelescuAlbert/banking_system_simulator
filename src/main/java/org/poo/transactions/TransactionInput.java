@@ -14,6 +14,7 @@ public class TransactionInput {
     private String senderIBAN;
     private String receiverIBAN;
     private String amount;
+    private double realAmount;
     private String transferType;
     private String card;
     private String cardHolder;
@@ -27,6 +28,7 @@ public class TransactionInput {
         private String senderIBAN;
         private String receiverIBAN;
         private String amount;
+        private double realAmount;
         private String transferType;
         private String card;
         private String cardHolder;
@@ -79,6 +81,11 @@ public class TransactionInput {
             return this;
         }
 
+        public TransactionInputBuilder setRealAmount(double realAmount) {
+            this.realAmount = realAmount;
+            return this;
+        }
+
         public TransactionInput build() {
             return new TransactionInput(this);
         }
@@ -91,6 +98,7 @@ public class TransactionInput {
         this.senderIBAN = builder.senderIBAN;
         this.receiverIBAN = builder.receiverIBAN;
         this.amount = builder.amount;
+        this.realAmount = builder.realAmount;
         this.transferType = builder.transferType;
         this.card = builder.card;
         this.cardHolder = builder.cardHolder;

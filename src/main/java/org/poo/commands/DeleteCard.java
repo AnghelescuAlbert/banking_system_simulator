@@ -2,11 +2,12 @@ package org.poo.commands;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
-import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.poo.accounts.Account;
-import org.poo.accounts.Card;
 import org.poo.fileio.CommandInput;
+import org.poo.transactions.TransactionFactory;
+import org.poo.transactions.TransactionInput;
 import org.poo.user.User;
+import org.poo.utils.Utils;
 
 import java.util.ArrayList;
 
@@ -29,17 +30,18 @@ public class DeleteCard implements Command {
             if (user.getEmail().equals(commandInput.getEmail())) {
                 for (Account account : user.getAccounts()) {
                     if (account.removeCard(commandInput.getCardNumber())) {
+                        TransactionInput input = new TransactionInput.TransactionInputBuilder(commandInput.getCommand(),
+                                commandInput.getTimestamp(), "The card has been destroyed")
+                                .setCard(commandInput.getCardNumber())
+                                .setCardHolder(user.getEmail())
+                                .setAccount(account.getIBAN())
+                                .build();
+                        user.addTransaction(TransactionFactory.generateTransaction(input));
                         return;
                     }
                 }
             }
         }
-        ObjectNode rootNode = objectMapper.createObjectNode();
-        rootNode.put("command", commandInput.getCommand());
-        rootNode.put("timestamp", commandInput.getTimestamp());
-        ObjectNode objectNode = objectMapper.createObjectNode();
-        objectNode.put("timestamp", commandInput.getTimestamp());
-        objectNode.put("description", "Card not found");
-        rootNode.set("output", objectNode);
+        Utils.outputCardNotFound(output, objectMapper, commandInput);
     }
 }

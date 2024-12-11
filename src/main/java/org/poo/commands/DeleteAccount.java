@@ -44,6 +44,7 @@ public class DeleteAccount implements Command {
 
         ObjectNode rootNode = objectMapper.createObjectNode();
         rootNode.put("command", commandInput.getCommand());
+        rootNode.put("timestamp", commandInput.getTimestamp());
         ObjectNode outputNode = objectMapper.createObjectNode();
         outputNode.put("error", "Account couldn't be deleted - see org.poo.transactions for details");
         outputNode.put("timestamp", commandInput.getTimestamp());

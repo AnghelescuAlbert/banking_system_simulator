@@ -34,6 +34,10 @@ public class CommandFactory {
                 return new PayOnline(output, objectMapper, commandInput, users, graph);
             case "setMinimumBalance":
                 return new SetMinBalance(commandInput, users);
+            case "sendMoney":
+                return new SendMoney(output, objectMapper, commandInput, users, graph);
+            case "checkCardStatus":
+                return new CheckCardStatus(output, objectMapper, commandInput, users);
             default:
                 return null;
         }

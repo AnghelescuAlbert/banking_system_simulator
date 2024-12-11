@@ -7,7 +7,11 @@ import org.poo.ExchangeRateGraph;
 import org.poo.accounts.Account;
 import org.poo.accounts.Card;
 import org.poo.fileio.CommandInput;
+import org.poo.transactions.Transaction;
+import org.poo.transactions.TransactionFactory;
+import org.poo.transactions.TransactionInput;
 import org.poo.user.User;
+import org.poo.utils.Utils;
 
 import java.util.ArrayList;
 
@@ -26,11 +30,13 @@ public class PayOnline implements Command {
         this.output = output;
         this.objectMapper = objectMapper;
     }
-//  "command" : "payOnline",
-//          "output" : {
-//        "timestamp" : 14,
-//                "description" : "Card not found"
-//    },
+/*
+* {
+    "timestamp" : 21,
+    "description" : "Card payment",
+    "amount" : 346.6666666666667,
+    "commerciant" : "KFC"
+  }*/
     @Override
     public void execute() {
         for (User user : users) {
@@ -41,12 +47,9 @@ public class PayOnline implements Command {
                                     && card.getStatus().equals("active")) {
                             double rate = 1;
                             if (!commandInput.getCurrency().equals(account.getCurrency())) {
-                                rate = graph.getExchangeRate(account.getCurrency(), commandInput.getCurrency());
+                                rate = graph.getExchangeRate(commandInput.getCurrency(), account.getCurrency());
                             }
                             double amount = rate * commandInput.getAmount();
-                            System.out.println(card.getCardNumber());
-                            System.out.println(account.getBalance() + " " + amount);
-                            System.out.println(commandInput.getCurrency() + " " + rate + " " + account.getCurrency());
                             if (account.getBalance() >= amount) {
                                 account.addBalance((-1) * amount);
                                 account.addPayment(commandInput.getTimestamp(), commandInput.getDescription(),
@@ -54,24 +57,32 @@ public class PayOnline implements Command {
                                 if (card.isOneTimeCard()) {
                                     card.setStatus("blocked");
                                 }
-                                return;
+                                TransactionInput input = new TransactionInput.TransactionInputBuilder(
+                                        commandInput.getCommand(), commandInput.getTimestamp(), "Card payment")
+                                        .setRealAmount(amount)
+                                        .setCommerciant(commandInput.getCommerciant())
+                                        .build();
+                                user.addTransaction(TransactionFactory.generateTransaction(input));
                             } else {
-                                return;
+                                TransactionInput input = new TransactionInput.TransactionInputBuilder(
+                                        "transaction", commandInput.getTimestamp(),
+                                        "Insufficient funds").build();
+                                user.addTransaction(TransactionFactory.generateTransaction(input));
                             }
+                            return;
+                        } else if (card.getCardNumber().equals(commandInput.getCardNumber()) &&
+                                card.getStatus().equals("frozen")) {
+                            TransactionInput input = new TransactionInput.TransactionInputBuilder(
+                                    "transaction", commandInput.getTimestamp(),
+                                    "The card is frozen").build();
+                            user.addTransaction(TransactionFactory.generateTransaction(input));
+                            return;
                         }
                     }
                 }
             }
         }
 
-        ObjectNode rootNode = objectMapper.createObjectNode();
-        rootNode.put("command", commandInput.getCommand());
-        rootNode.put("timestamp", commandInput.getTimestamp());
-        ObjectNode objectNode = objectMapper.createObjectNode();
-        objectNode.put("timestamp", commandInput.getTimestamp());
-        objectNode.put("description", "Card not found");
-        rootNode.set("output", objectNode);
-
-        output.add(rootNode);
+        Utils.outputCardNotFound(output, objectMapper, commandInput);
     }
 }

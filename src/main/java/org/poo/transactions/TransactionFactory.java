@@ -5,8 +5,12 @@ public class TransactionFactory {
         switch(input.getTransactionType()) {
             case "addAccount":
                 return new AddAccount(input);
-            case "createCard":
+            case "createCard", "deleteCard", "createOneTimeCard":
                 return new CreateCard(input);
+            case "payOnline":
+                return new PayOnline(input);
+            case "sendMoney":
+                return new SendMoney(input);
             default:
                 return new Transaction(input);
         }

@@ -28,6 +28,9 @@ public class User {
     public boolean removeAccount(String IBAN) {
         for (Account account : accounts) {
             if (account.getIBAN().equals(IBAN)) {
+                if (account.getBalance() != 0) {
+                    return false;
+                }
                 return accounts.remove(account);
             }
         }

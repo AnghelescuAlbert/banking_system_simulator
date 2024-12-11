@@ -1,5 +1,10 @@
 package org.poo.utils;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import org.poo.fileio.CommandInput;
+
 import java.util.Random;
 
 public final class Utils {
@@ -55,5 +60,16 @@ public final class Utils {
     public static void resetRandom() {
         ibanRandom = new Random(IBAN_SEED);
         cardRandom = new Random(CARD_SEED);
+    }
+
+    public static void outputCardNotFound(ArrayNode output, ObjectMapper objectMapper, CommandInput commandInput) {
+        ObjectNode rootNode = objectMapper.createObjectNode();
+        rootNode.put("command", commandInput.getCommand());
+        rootNode.put("timestamp", commandInput.getTimestamp());
+        ObjectNode objectNode = objectMapper.createObjectNode();
+        objectNode.put("timestamp", commandInput.getTimestamp());
+        objectNode.put("description", "Card not found");
+        rootNode.set("output", objectNode);
+        output.add(rootNode);
     }
 }
