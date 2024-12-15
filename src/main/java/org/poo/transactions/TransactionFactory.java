@@ -11,6 +11,10 @@ public class TransactionFactory {
                 return new PayOnline(input);
             case "sendMoney":
                 return new SendMoney(input);
+            case "splitPayment":
+                return new SplitPayment(input);
+            case "splitPaymentError":
+                return new SplitPaymentError(input);
             default:
                 return new Transaction(input);
         }

@@ -4,6 +4,8 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.List;
+
 @Data
 @NoArgsConstructor
 
@@ -20,6 +22,9 @@ public class TransactionInput {
     private String cardHolder;
     private String account;
     private String commerciant;
+    private String currency;
+    private List<String> involvedAccounts;
+    private String error;
 
     public static class TransactionInputBuilder {
         private String transactionType;
@@ -34,11 +39,29 @@ public class TransactionInput {
         private String cardHolder;
         private String account;
         private String commerciant;
+        private String currency;
+        private List<String> involvedAccounts;
+        private String error;
 
         public TransactionInputBuilder(String transactionType, int timestamp, String description) {
             this.transactionType = transactionType;
             this.timestamp = timestamp;
             this.description = description;
+        }
+
+        public TransactionInputBuilder setError(String error) {
+            this.error = error;
+            return this;
+        }
+
+        public TransactionInputBuilder setInvolvedAccounts(List<String> involvedAccounts) {
+            this.involvedAccounts = involvedAccounts;
+            return this;
+        }
+
+        public TransactionInputBuilder setCurrency(String currency) {
+            this.currency = currency;
+            return this;
         }
 
         public TransactionInputBuilder setSenderIBAN(String senderIBAN) {
@@ -104,5 +127,8 @@ public class TransactionInput {
         this.cardHolder = builder.cardHolder;
         this.account = builder.account;
         this.commerciant = builder.commerciant;
+        this.currency = builder.currency;
+        this.involvedAccounts = builder.involvedAccounts;
+        this.error = builder.error;
     }
 }

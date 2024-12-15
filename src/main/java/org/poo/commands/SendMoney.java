@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.node.ArrayNode;
 import org.poo.ExchangeRateGraph;
 import org.poo.accounts.Account;
 import org.poo.fileio.CommandInput;
+import org.poo.transactions.Transaction;
 import org.poo.transactions.TransactionFactory;
 import org.poo.transactions.TransactionInput;
 import org.poo.user.User;
@@ -31,6 +32,7 @@ public class SendMoney implements Command{
     public void execute() {
         User senderUser = null;
         Account sender = null;
+        User receiverUser = null;
         Account receiver = null;
         for (User user : users) {
             if (user.getEmail().equals(commandInput.getEmail())) {
@@ -44,6 +46,7 @@ public class SendMoney implements Command{
             Account tmp = user.getAccount(commandInput.getReceiver());
             if (tmp != null) {
                 receiver = tmp;
+                receiverUser = user;
             }
         }
         if (sender == null || receiver == null) {
@@ -53,7 +56,9 @@ public class SendMoney implements Command{
             TransactionInput input = new TransactionInput.TransactionInputBuilder(
                     "transaction", commandInput.getTimestamp(),
                     "Insufficient funds").build();
-            senderUser.addTransaction(TransactionFactory.generateTransaction(input));
+            Transaction transaction = TransactionFactory.generateTransaction(input);
+            senderUser.addTransaction(transaction);
+            sender.addTransaction(transaction);
             return;
         }
         double rate = 1;
@@ -71,6 +76,18 @@ public class SendMoney implements Command{
                 .setAmount(commandInput.getAmount() + " " + sender.getCurrency())
                 .setTransferType("sent")
                 .build();
-        senderUser.addTransaction(TransactionFactory.generateTransaction(input));
+        TransactionInput receiverInput = new TransactionInput.TransactionInputBuilder(commandInput.getCommand(),
+                commandInput.getTimestamp(), commandInput.getDescription())
+                .setReceiverIBAN(commandInput.getReceiver())
+                .setSenderIBAN(commandInput.getAccount())
+                .setAmount(amount + " " + receiver.getCurrency())
+                .setTransferType("received")
+                .build();
+        Transaction transaction = TransactionFactory.generateTransaction(input);
+        senderUser.addTransaction(transaction);
+        sender.addTransaction(transaction);
+        Transaction receiverTransaction = TransactionFactory.generateTransaction(receiverInput);
+        receiver.addTransaction(receiverTransaction);
+        receiverUser.addTransaction(receiverTransaction);
     }
 }

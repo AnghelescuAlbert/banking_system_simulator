@@ -6,6 +6,8 @@ import com.fasterxml.jackson.databind.node.ArrayNode;
 import org.poo.ExchangeRateGraph;
 import org.poo.commands.debug.PrintTransactions;
 import org.poo.commands.debug.PrintUsers;
+import org.poo.commands.debug.Report;
+import org.poo.commands.debug.SpendingReport;
 import org.poo.user.User;
 import java.util.ArrayList;
 import org.poo.fileio.CommandInput;
@@ -38,6 +40,18 @@ public class CommandFactory {
                 return new SendMoney(output, objectMapper, commandInput, users, graph);
             case "checkCardStatus":
                 return new CheckCardStatus(output, objectMapper, commandInput, users);
+            case "setAlias":
+                return new SetAlias(commandInput, users);
+            case "splitPayment":
+                return new SplitPayment(commandInput, users, graph);
+            case "report":
+                return new Report(output, objectMapper, commandInput, users);
+            case "spendingsReport":
+                return new SpendingReport(output, objectMapper, commandInput, users);
+            case "addInterestRate", "addInterest":
+                return new AddInterestRate(output, objectMapper, commandInput, users);
+            case "changeInterestRate":
+                return new ChangeInterestRate(output, objectMapper, commandInput, users);
             default:
                 return null;
         }

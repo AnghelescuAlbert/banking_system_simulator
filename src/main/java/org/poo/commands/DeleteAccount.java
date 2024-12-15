@@ -29,7 +29,8 @@ public class DeleteAccount implements Command {
     @Override
     public void execute() {
         for (User user : users) {
-            if (user.getEmail().equals(commandInput.getEmail()) && user.removeAccount(commandInput.getAccount())) {
+            if (user.getEmail().equals(commandInput.getEmail())
+                    && user.removeAccount(commandInput.getAccount(), commandInput.getTimestamp())) {
                 ObjectNode rootNode = objectMapper.createObjectNode();
                 rootNode.put("command", commandInput.getCommand());
                 rootNode.put("timestamp", commandInput.getTimestamp());

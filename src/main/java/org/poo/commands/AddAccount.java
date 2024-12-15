@@ -37,6 +37,7 @@ public class AddAccount implements Command {
                         commandInput.getTimestamp(), "New account created").build();
                 Transaction transaction = TransactionFactory.generateTransaction(input);
                 user.addTransaction(transaction);
+                account.addTransaction(transaction);
                 break;
             }
         }

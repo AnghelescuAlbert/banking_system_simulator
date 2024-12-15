@@ -10,6 +10,8 @@ import org.poo.accounts.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.poo.transactions.Transaction;
+import org.poo.transactions.TransactionFactory;
+import org.poo.transactions.TransactionInput;
 
 @Data
 @NoArgsConstructor
@@ -25,10 +27,14 @@ public class User {
         accounts.add(account);
     }
 
-    public boolean removeAccount(String IBAN) {
+    public boolean removeAccount(String IBAN, int timestamp) {
         for (Account account : accounts) {
             if (account.getIBAN().equals(IBAN)) {
                 if (account.getBalance() != 0) {
+                    String description = "Account couldn't be deleted - there are funds remaining";
+                    TransactionInput input = new TransactionInput.TransactionInputBuilder
+                            ("transaction", timestamp, description).build();
+                    transactions.add(TransactionFactory.generateTransaction(input));
                     return false;
                 }
                 return accounts.remove(account);

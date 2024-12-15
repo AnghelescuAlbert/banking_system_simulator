@@ -72,4 +72,16 @@ public final class Utils {
         rootNode.set("output", objectNode);
         output.add(rootNode);
     }
+
+    public static void outputNotSavingsAccount(ArrayNode output, ObjectMapper objectMapper,
+                                               CommandInput commandInput) {
+        ObjectNode rootNode = objectMapper.createObjectNode();
+        rootNode.put("command", commandInput.getCommand());
+        rootNode.put("timestamp", commandInput.getTimestamp());
+        ObjectNode objectNode = objectMapper.createObjectNode();
+        objectNode.put("description", "This is not a savings account");
+        objectNode.put("timestamp", commandInput.getTimestamp());
+        rootNode.set("output", objectNode);
+        output.add(rootNode);
+    }
 }

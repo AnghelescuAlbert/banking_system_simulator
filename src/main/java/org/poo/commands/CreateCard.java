@@ -3,6 +3,7 @@ package org.poo.commands;
 import org.poo.accounts.Account;
 import org.poo.accounts.Card;
 import org.poo.fileio.CommandInput;
+import org.poo.transactions.Transaction;
 import org.poo.transactions.TransactionFactory;
 import org.poo.transactions.TransactionInput;
 import org.poo.user.User;
@@ -23,10 +24,10 @@ public class CreateCard implements Command {
 
     @Override
     public void execute() {
-        Card card = new Card(Utils.generateCardNumber(), "active", isOneTimeCard);
         for (User user : users) {
             Account account = user.getAccount(commandInput.getAccount());
-            if (account != null) {
+            if (account != null && user.getEmail().equals(commandInput.getEmail())) {
+                Card card = new Card(Utils.generateCardNumber(), "active", isOneTimeCard);
                 account.addCard(card);
                 TransactionInput input = new TransactionInput.TransactionInputBuilder(commandInput.getCommand(),
                         commandInput.getTimestamp(), "New card created")
@@ -34,7 +35,9 @@ public class CreateCard implements Command {
                         .setCardHolder(user.getEmail())
                         .setAccount(account.getIBAN())
                         .build();
-                user.addTransaction(TransactionFactory.generateTransaction(input));
+                Transaction transaction = TransactionFactory.generateTransaction(input);
+                user.addTransaction(transaction);
+                account.addTransaction(transaction);
                 return;
             }
         }

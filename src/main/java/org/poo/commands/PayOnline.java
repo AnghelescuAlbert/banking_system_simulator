@@ -52,22 +52,49 @@ public class PayOnline implements Command {
                             double amount = rate * commandInput.getAmount();
                             if (account.getBalance() >= amount) {
                                 account.addBalance((-1) * amount);
-                                account.addPayment(commandInput.getTimestamp(), commandInput.getDescription(),
+                                account.addPayment(commandInput.getTimestamp(), "Card payment",
                                         amount, commandInput.getCommerciant());
-                                if (card.isOneTimeCard()) {
-                                    card.setStatus("blocked");
-                                }
                                 TransactionInput input = new TransactionInput.TransactionInputBuilder(
                                         commandInput.getCommand(), commandInput.getTimestamp(), "Card payment")
                                         .setRealAmount(amount)
                                         .setCommerciant(commandInput.getCommerciant())
                                         .build();
-                                user.addTransaction(TransactionFactory.generateTransaction(input));
+                                Transaction transaction = TransactionFactory.generateTransaction(input);
+                                user.addTransaction(transaction);
+                                account.addTransaction(transaction);
+
+                                if (card.isOneTimeCard()) {
+                                    card.setStatus("blocked");
+                                    input = new TransactionInput.TransactionInputBuilder
+                                            ("deleteCard", commandInput.getTimestamp(),
+                                                    "The card has been destroyed")
+                                            .setAccount(account.getIBAN())
+                                            .setCard(commandInput.getCardNumber())
+                                            .setCardHolder(commandInput.getEmail())
+                                            .build();
+                                    user.addTransaction(TransactionFactory.generateTransaction(input));
+
+                                    Card createdCard = new Card(Utils.generateCardNumber(),
+                                            "active", true);
+                                    account.addCard(createdCard);
+
+                                    input = new TransactionInput.TransactionInputBuilder
+                                            ("createCard", commandInput.getTimestamp(),
+                                                    "New card created")
+                                            .setCardHolder(commandInput.getEmail())
+                                            .setCard(createdCard.getCardNumber())
+                                            .setAccount(account.getIBAN())
+                                            .build();
+                                    user.addTransaction(TransactionFactory.generateTransaction(input));
+
+                                }
                             } else {
                                 TransactionInput input = new TransactionInput.TransactionInputBuilder(
                                         "transaction", commandInput.getTimestamp(),
                                         "Insufficient funds").build();
-                                user.addTransaction(TransactionFactory.generateTransaction(input));
+                                Transaction transaction = TransactionFactory.generateTransaction(input);
+                                user.addTransaction(transaction);
+                                account.addTransaction(transaction);
                             }
                             return;
                         } else if (card.getCardNumber().equals(commandInput.getCardNumber()) &&
@@ -75,7 +102,9 @@ public class PayOnline implements Command {
                             TransactionInput input = new TransactionInput.TransactionInputBuilder(
                                     "transaction", commandInput.getTimestamp(),
                                     "The card is frozen").build();
-                            user.addTransaction(TransactionFactory.generateTransaction(input));
+                            Transaction transaction = TransactionFactory.generateTransaction(input);
+                            user.addTransaction(transaction);
+                            account.addTransaction(transaction);
                             return;
                         }
                     }

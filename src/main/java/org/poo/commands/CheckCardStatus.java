@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.poo.accounts.Account;
 import org.poo.accounts.Card;
 import org.poo.fileio.CommandInput;
+import org.poo.transactions.Transaction;
 import org.poo.transactions.TransactionFactory;
 import org.poo.transactions.TransactionInput;
 import org.poo.user.User;
@@ -40,8 +41,12 @@ public class CheckCardStatus implements Command {
                                         commandInput.getCommand(), commandInput.getTimestamp(),
                                         "You have reached the minimum amount of funds, " +
                                                 "the card will be frozen").build();
-                                user.addTransaction(TransactionFactory.generateTransaction(input));
+                                Transaction transaction = TransactionFactory.generateTransaction(input);
+                                user.addTransaction(transaction);
+                                account.addTransaction(transaction);
                             }
+                        } else if (card.getStatus().equals("blocked")) {
+                            Utils.outputCardNotFound(output, objectMapper, commandInput);
                         }
                         return;
                     }

@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import org.poo.accounts.Account;
 import org.poo.fileio.CommandInput;
+import org.poo.transactions.Transaction;
 import org.poo.transactions.TransactionFactory;
 import org.poo.transactions.TransactionInput;
 import org.poo.user.User;
@@ -36,12 +37,13 @@ public class DeleteCard implements Command {
                                 .setCardHolder(user.getEmail())
                                 .setAccount(account.getIBAN())
                                 .build();
-                        user.addTransaction(TransactionFactory.generateTransaction(input));
+                        Transaction transaction = TransactionFactory.generateTransaction(input);
+                        user.addTransaction(transaction);
+                        account.addTransaction(transaction);
                         return;
                     }
                 }
             }
         }
-        Utils.outputCardNotFound(output, objectMapper, commandInput);
     }
 }
