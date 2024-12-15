@@ -1,0 +1,35 @@
+commit eb9e2ea94755b11141d5b16a0875ca702a17ffdb
+Author: AnghelescuAlbert <albert.anghelescu04@gmail.com>
+Date:   Sun Dec 15 21:44:56 2024 +0200
+
+    resolving coding style
+
+commit 5a86ee6a402bd378a6c3faf6582e483ea8ec0cec
+Author: AnghelescuAlbert <albert.anghelescu04@gmail.com>
+Date:   Sun Dec 15 18:35:25 2024 +0200
+
+    Final touches
+
+commit 81c2f2cc2e2902b44a9649cb5fff6fb050042a90
+Author: AnghelescuAlbert <albert.anghelescu04@gmail.com>
+Date:   Wed Dec 11 15:43:30 2024 +0200
+
+    Online payment, Transfering between accounts
+
+commit 999c46d5cd21be56b8a87f615f6973ee7178d279
+Author: AnghelescuAlbert <albert.anghelescu04@gmail.com>
+Date:   Tue Dec 10 22:06:30 2024 +0200
+
+    Some changes
+
+commit 5ed74b3a34cb9b346118774a0f719d03cb2b8798
+Author: AnghelescuAlbert <albert.anghelescu04@gmail.com>
+Date:   Mon Dec 9 21:47:40 2024 +0200
+
+    Initial implementation of the basic commands
+
+commit 7ce72e8830fc7b0ab42c627ad97a0dea1485c4b8
+Author: AnghelescuAlbert <albert.anghelescu04@gmail.com>
+Date:   Mon Dec 9 17:51:47 2024 +0200
+
+    first commit
