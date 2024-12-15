@@ -5,13 +5,14 @@ import lombok.NoArgsConstructor;
 
 @Data
 @NoArgsConstructor
-public class Payment {
+public final class Payment {
     private int timestamp;
     private String description;
     private double amount;
     private String commerciant;
 
-    public Payment(int timestamp, String description, double amount, String commerciant) {
+    public Payment(final int timestamp, final String description, final double amount,
+                   final String commerciant) {
         this.timestamp = timestamp;
         this.description = description;
         this.amount = amount;

@@ -2,7 +2,7 @@ package org.poo.commands;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
-import com.fasterxml.jackson.databind.node.ObjectNode;
+
 import org.poo.ExchangeRateGraph;
 import org.poo.accounts.Account;
 import org.poo.accounts.Card;
@@ -15,28 +15,23 @@ import org.poo.utils.Utils;
 
 import java.util.ArrayList;
 
-public class PayOnline implements Command {
-    private CommandInput commandInput;
-    private ArrayList<User> users;
-    private ExchangeRateGraph graph;
-    private ArrayNode output;
-    private ObjectMapper objectMapper;
+public final class PayOnline implements Command {
+    private final CommandInput commandInput;
+    private final ArrayList<User> users;
+    private final ExchangeRateGraph graph;
+    private final ArrayNode output;
+    private final ObjectMapper objectMapper;
 
-    public PayOnline(ArrayNode output, ObjectMapper objectMapper,CommandInput commandInput,
-                     ArrayList<User> users, ExchangeRateGraph graph) {
+    public PayOnline(final ArrayNode output, final ObjectMapper objectMapper,
+                     final CommandInput commandInput,
+                     final ArrayList<User> users, final ExchangeRateGraph graph) {
         this.commandInput = commandInput;
         this.users = users;
         this.graph = graph;
         this.output = output;
         this.objectMapper = objectMapper;
     }
-/*
-* {
-    "timestamp" : 21,
-    "description" : "Card payment",
-    "amount" : 346.6666666666667,
-    "commerciant" : "KFC"
-  }*/
+
     @Override
     public void execute() {
         for (User user : users) {
@@ -47,58 +42,66 @@ public class PayOnline implements Command {
                                     && card.getStatus().equals("active")) {
                             double rate = 1;
                             if (!commandInput.getCurrency().equals(account.getCurrency())) {
-                                rate = graph.getExchangeRate(commandInput.getCurrency(), account.getCurrency());
+                                rate = graph.getExchangeRate(commandInput.getCurrency(),
+                                        account.getCurrency());
                             }
                             double amount = rate * commandInput.getAmount();
                             if (account.getBalance() >= amount) {
                                 account.addBalance((-1) * amount);
-                                account.addPayment(commandInput.getTimestamp(), "Card payment",
-                                        amount, commandInput.getCommerciant());
-                                TransactionInput input = new TransactionInput.TransactionInputBuilder(
-                                        commandInput.getCommand(), commandInput.getTimestamp(), "Card payment")
+                                account.addPayment(commandInput.getTimestamp(),
+                                        "Card payment", amount,
+                                        commandInput.getCommerciant());
+                                TransactionInput input = new TransactionInput
+                                        .TransactionInputBuilder(commandInput.getCommand(),
+                                        commandInput.getTimestamp(), "Card payment")
                                         .setRealAmount(amount)
                                         .setCommerciant(commandInput.getCommerciant())
                                         .build();
-                                Transaction transaction = TransactionFactory.generateTransaction(input);
+                                Transaction transaction = TransactionFactory
+                                        .generateTransaction(input);
                                 user.addTransaction(transaction);
                                 account.addTransaction(transaction);
 
                                 if (card.isOneTimeCard()) {
                                     card.setStatus("blocked");
-                                    input = new TransactionInput.TransactionInputBuilder
-                                            ("deleteCard", commandInput.getTimestamp(),
+                                    input = new TransactionInput.TransactionInputBuilder(
+                                            "deleteCard", commandInput.getTimestamp(),
                                                     "The card has been destroyed")
-                                            .setAccount(account.getIBAN())
+                                            .setAccount(account.getIBan())
                                             .setCard(commandInput.getCardNumber())
                                             .setCardHolder(commandInput.getEmail())
                                             .build();
-                                    user.addTransaction(TransactionFactory.generateTransaction(input));
+                                    user.addTransaction(TransactionFactory
+                                            .generateTransaction(input));
 
                                     Card createdCard = new Card(Utils.generateCardNumber(),
                                             "active", true);
                                     account.addCard(createdCard);
 
-                                    input = new TransactionInput.TransactionInputBuilder
-                                            ("createCard", commandInput.getTimestamp(),
+                                    input = new TransactionInput.TransactionInputBuilder(
+                                            "createCard", commandInput.getTimestamp(),
                                                     "New card created")
                                             .setCardHolder(commandInput.getEmail())
                                             .setCard(createdCard.getCardNumber())
-                                            .setAccount(account.getIBAN())
+                                            .setAccount(account.getIBan())
                                             .build();
-                                    user.addTransaction(TransactionFactory.generateTransaction(input));
+                                    user.addTransaction(TransactionFactory
+                                            .generateTransaction(input));
 
                                 }
                             } else {
-                                TransactionInput input = new TransactionInput.TransactionInputBuilder(
+                                TransactionInput input = new TransactionInput
+                                        .TransactionInputBuilder(
                                         "transaction", commandInput.getTimestamp(),
                                         "Insufficient funds").build();
-                                Transaction transaction = TransactionFactory.generateTransaction(input);
+                                Transaction transaction = TransactionFactory
+                                        .generateTransaction(input);
                                 user.addTransaction(transaction);
                                 account.addTransaction(transaction);
                             }
                             return;
-                        } else if (card.getCardNumber().equals(commandInput.getCardNumber()) &&
-                                card.getStatus().equals("frozen")) {
+                        } else if (card.getCardNumber().equals(commandInput.getCardNumber())
+                                && card.getStatus().equals("frozen")) {
                             TransactionInput input = new TransactionInput.TransactionInputBuilder(
                                     "transaction", commandInput.getTimestamp(),
                                     "The card is frozen").build();

@@ -12,13 +12,14 @@ import org.poo.user.User;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Report implements Command {
+public final class Report implements Command {
     private final ArrayNode output;
     private final ObjectMapper objectMapper;
     private final CommandInput commandInput;
     private final List<User> users;
 
-    public Report(ArrayNode output, ObjectMapper objectMapper, CommandInput commandInput, List<User> users) {
+    public Report(final ArrayNode output, final ObjectMapper objectMapper,
+                  final CommandInput commandInput, final List<User> users) {
         this.objectMapper = objectMapper;
         this.output = output;
         this.commandInput = commandInput;
@@ -33,7 +34,7 @@ public class Report implements Command {
         List<Transaction> transactions = new ArrayList<>();
         for (User user : users) {
             for (Account account : user.getAccounts()) {
-                if (account.getIBAN().equals(commandInput.getAccount())) {
+                if (account.getIBan().equals(commandInput.getAccount())) {
                     for (Transaction transaction : account.getTransactions()) {
                         if (transaction.getTimestamp() >= commandInput.getStartTimestamp()
                                 && transaction.getTimestamp() <= commandInput.getEndTimestamp()) {

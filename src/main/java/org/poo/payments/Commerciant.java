@@ -5,16 +5,20 @@ import lombok.NoArgsConstructor;
 
 @Data
 @NoArgsConstructor
-public class Commerciant {
+public final class Commerciant {
     private String commerciant;
     private double total;
 
-    public Commerciant(String commerciant) {
+    public Commerciant(final String commerciant) {
         this.commerciant = commerciant;
         total = 0;
     }
 
-    public void addToTotal(double amount) {
+    /**
+     *
+     * @param amount the amount
+     */
+    public void addToTotal(final double amount) {
         total += amount;
     }
 }

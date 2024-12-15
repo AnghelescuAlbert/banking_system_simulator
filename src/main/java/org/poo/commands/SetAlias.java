@@ -6,11 +6,11 @@ import org.poo.user.User;
 
 import java.util.List;
 
-public class SetAlias implements Command {
+public final class SetAlias implements Command {
     private final CommandInput commandInput;
     private final List<User> users;
 
-    public SetAlias(CommandInput commandInput, List<User> users) {
+    public SetAlias(final CommandInput commandInput, final List<User> users) {
         this.commandInput = commandInput;
         this.users = users;
     }

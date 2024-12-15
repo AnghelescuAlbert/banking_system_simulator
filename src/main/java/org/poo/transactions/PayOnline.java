@@ -6,12 +6,12 @@ import lombok.NoArgsConstructor;
 
 @Data
 @NoArgsConstructor
-public class PayOnline extends Transaction {
+public final class PayOnline extends Transaction {
     @JsonProperty("amount")
     private double realAmount;
     private String commerciant;
 
-    public PayOnline(TransactionInput input) {
+    public PayOnline(final TransactionInput input) {
         super(input);
         this.realAmount = input.getRealAmount();
         this.commerciant = input.getCommerciant();

@@ -1,7 +1,5 @@
 package org.poo.commands;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ArrayNode;
 import org.poo.ExchangeRateGraph;
 import org.poo.accounts.Account;
 import org.poo.fileio.CommandInput;
@@ -12,17 +10,13 @@ import org.poo.user.User;
 
 import java.util.ArrayList;
 
-public class SendMoney implements Command{
-    private ArrayNode output;
-    private ObjectMapper objectMapper;
-    private CommandInput commandInput;
-    private ArrayList<User> users;
-    private ExchangeRateGraph graph;
+public final class SendMoney implements Command {
+    private final CommandInput commandInput;
+    private final ArrayList<User> users;
+    private final ExchangeRateGraph graph;
 
-    public SendMoney(ArrayNode output, ObjectMapper objectMapper, CommandInput commandInput,
-                     ArrayList<User> users, ExchangeRateGraph graph) {
-        this.output = output;
-        this.objectMapper = objectMapper;
+    public SendMoney(final CommandInput commandInput,
+                     final ArrayList<User> users, final ExchangeRateGraph graph) {
         this.commandInput = commandInput;
         this.users = users;
         this.graph = graph;
@@ -69,14 +63,16 @@ public class SendMoney implements Command{
         receiver.addBalance(amount);
         sender.addBalance((-1) * commandInput.getAmount());
 
-        TransactionInput input = new TransactionInput.TransactionInputBuilder(commandInput.getCommand(),
+        TransactionInput input = new TransactionInput.TransactionInputBuilder(
+                commandInput.getCommand(),
                 commandInput.getTimestamp(), commandInput.getDescription())
                 .setReceiverIBAN(commandInput.getReceiver())
                 .setSenderIBAN(commandInput.getAccount())
                 .setAmount(commandInput.getAmount() + " " + sender.getCurrency())
                 .setTransferType("sent")
                 .build();
-        TransactionInput receiverInput = new TransactionInput.TransactionInputBuilder(commandInput.getCommand(),
+        TransactionInput receiverInput = new TransactionInput.TransactionInputBuilder(
+                commandInput.getCommand(),
                 commandInput.getTimestamp(), commandInput.getDescription())
                 .setReceiverIBAN(commandInput.getReceiver())
                 .setSenderIBAN(commandInput.getAccount())

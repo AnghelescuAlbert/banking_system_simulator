@@ -4,18 +4,16 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ArrayNode;
-import org.poo.accounts.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.poo.accounts.Account;
 import org.poo.transactions.Transaction;
 import org.poo.transactions.TransactionFactory;
 import org.poo.transactions.TransactionInput;
 
 @Data
 @NoArgsConstructor
-public class User {
+public final class User {
     private String firstName;
     private String lastName;
     private String email;
@@ -23,13 +21,23 @@ public class User {
     @JsonIgnore
     private List<Transaction> transactions;
 
-    public void addAccount(Account account) {
+    /**
+     *
+     * @param account
+     */
+    public void addAccount(final Account account) {
         accounts.add(account);
     }
 
-    public boolean removeAccount(String IBAN, int timestamp) {
+    /**
+     *
+     * @param IBAN
+     * @param timestamp
+     * @return
+     */
+    public boolean removeAccount(final String IBAN, final int timestamp) {
         for (Account account : accounts) {
-            if (account.getIBAN().equals(IBAN)) {
+            if (account.getIBan().equals(IBAN)) {
                 if (account.getBalance() != 0) {
                     String description = "Account couldn't be deleted - there are funds remaining";
                     TransactionInput input = new TransactionInput.TransactionInputBuilder
@@ -43,32 +51,43 @@ public class User {
         return false;
     }
 
-    public Account getAccount(String IBAN) {
+    /**
+     *
+     * @param IBAN
+     * @return
+     */
+    public Account getAccount(final String IBAN) {
         for (Account account : accounts) {
-            if (account.getIBAN().equals(IBAN)) {
+            if (account.getIBan().equals(IBAN)) {
                 return account;
             }
         }
         return null;
     }
 
-    public void addTransaction(Transaction transaction) {
+    /**
+     *
+     * @param transaction
+     */
+    public void addTransaction(final Transaction transaction) {
         transactions.add(transaction);
     }
 
-    public static class UserBuilder {
-        private String firstName;
-        private String lastName;
-        private String email;
+
+    public final static class UserBuilder {
+        private final String firstName;
+        private final String lastName;
+        private final String email;
         private List<Account> accounts = new ArrayList<>();
 
-        public UserBuilder(String lastName, String firstName, String email) {
+        public UserBuilder(final String lastName, final String firstName,
+                           final String email) {
             this.lastName = lastName;
             this.firstName = firstName;
             this.email = email;
         }
 
-        public UserBuilder setAccounts(List<Account> accounts) {
+        public UserBuilder setAccounts(final List<Account> accounts) {
             this.accounts = accounts;
             return this;
         }
@@ -78,7 +97,7 @@ public class User {
         }
     }
 
-    private User(UserBuilder builder) {
+    private User(final UserBuilder builder) {
         this.firstName = builder.firstName;
         this.lastName = builder.lastName;
         this.email = builder.email;

@@ -6,14 +6,20 @@ import org.jgrapht.graph.DefaultWeightedEdge;
 import org.jgrapht.graph.SimpleDirectedWeightedGraph;
 import org.jgrapht.alg.shortestpath.DijkstraShortestPath;
 
-public class ExchangeRateGraph {
+public final class ExchangeRateGraph {
     private final Graph<String, DefaultWeightedEdge> graph;
 
     public ExchangeRateGraph() {
         this.graph = new SimpleDirectedWeightedGraph<>(DefaultWeightedEdge.class);
     }
 
-    public void addExchangeRate(String from, String to, double rate) {
+    /**
+     *
+     * @param from
+     * @param to
+     * @param rate
+     */
+    public void addExchangeRate(final String from, final String to, final double rate) {
         graph.addVertex(from);
         graph.addVertex(to);
 
@@ -26,11 +32,18 @@ public class ExchangeRateGraph {
         }
     }
 
-    public Double getExchangeRate(String from, String to) {
+    /**
+     *
+     * @param from
+     * @param to
+     * @return
+     */
+    public Double getExchangeRate(final String from, final String to) {
         if (!graph.containsVertex(from) || !graph.containsVertex(to)) {
             return null;
         }
-        DijkstraShortestPath<String, DefaultWeightedEdge> dijkstra = new DijkstraShortestPath<>(graph);
+        DijkstraShortestPath<String, DefaultWeightedEdge> dijkstra =
+                new DijkstraShortestPath<>(graph);
         GraphPath<String, DefaultWeightedEdge> path = dijkstra.getPath(from, to);
 
         double rate = 1;

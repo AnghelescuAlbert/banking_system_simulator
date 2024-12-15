@@ -1,22 +1,24 @@
 package org.poo.transactions;
 
-public class TransactionFactory {
-    public static Transaction generateTransaction(TransactionInput input) {
-        switch(input.getTransactionType()) {
-            case "addAccount":
-                return new AddAccount(input);
-            case "createCard", "deleteCard", "createOneTimeCard":
-                return new CreateCard(input);
-            case "payOnline":
-                return new PayOnline(input);
-            case "sendMoney":
-                return new SendMoney(input);
-            case "splitPayment":
-                return new SplitPayment(input);
-            case "splitPaymentError":
-                return new SplitPaymentError(input);
-            default:
-                return new Transaction(input);
-        }
+public final class TransactionFactory {
+    private TransactionFactory() {
+
+    }
+
+    /**
+     *
+     * @param input
+     * @return
+     */
+    public static Transaction generateTransaction(final TransactionInput input) {
+        return switch (input.getTransactionType()) {
+            case "addAccount" -> new AddAccount(input);
+            case "createCard", "deleteCard", "createOneTimeCard" -> new CreateCard(input);
+            case "payOnline" -> new PayOnline(input);
+            case "sendMoney" -> new SendMoney(input);
+            case "splitPayment" -> new SplitPayment(input);
+            case "splitPaymentError" -> new SplitPaymentError(input);
+            default -> new Transaction(input);
+        };
     }
 }

@@ -1,10 +1,7 @@
 package org.poo.accounts;
 
-import java.util.List;
-import java.util.ArrayList;
-
-public class ClassicAccount extends Account {
-    public ClassicAccount(String iban, double balance, String currency) {
+public final class ClassicAccount extends Account {
+    public ClassicAccount(final String iban, final double balance, final String currency) {
         super(iban, balance, currency);
     }
 

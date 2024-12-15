@@ -8,13 +8,13 @@ import java.util.List;
 
 @Data
 @NoArgsConstructor
-public class SplitPayment extends Transaction {
+public final class SplitPayment extends Transaction {
     private String currency;
     @JsonProperty("amount")
     private double realAmount;
     private List<String> involvedAccounts;
 
-    public SplitPayment(TransactionInput input) {
+    public SplitPayment(final TransactionInput input) {
         super(input);
         this.currency= input.getCurrency();
         realAmount = input.getRealAmount();

@@ -10,15 +10,15 @@ import org.poo.user.User;
 import java.util.ArrayList;
 import org.poo.fileio.CommandInput;
 
-public class PrintUsers implements Command {
+public final class PrintUsers implements Command {
     private final String commandName;
     private final int timestamp;
     private final ArrayList<User> users;
     private final ArrayNode output;
     private final ObjectMapper objectMapper;
 
-    public PrintUsers(ArrayNode output, ObjectMapper objectMapper,
-                      CommandInput commandInput, ArrayList<User> users) {
+    public PrintUsers(final ArrayNode output, final ObjectMapper objectMapper,
+                      final CommandInput commandInput, final ArrayList<User> users) {
         this.output = output;
         this.objectMapper = objectMapper;
         this.commandName = commandInput.getCommand();

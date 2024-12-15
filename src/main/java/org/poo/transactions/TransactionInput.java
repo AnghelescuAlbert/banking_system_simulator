@@ -2,14 +2,13 @@ package org.poo.transactions;
 
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import lombok.Setter;
 
 import java.util.List;
 
 @Data
 @NoArgsConstructor
 
-public class TransactionInput {
+public final class TransactionInput {
     private String transactionType;
     private int timestamp;
     private String description;
@@ -26,10 +25,10 @@ public class TransactionInput {
     private List<String> involvedAccounts;
     private String error;
 
-    public static class TransactionInputBuilder {
-        private String transactionType;
-        private int timestamp;
-        private String description;
+    public final static class TransactionInputBuilder {
+        private final String transactionType;
+        private final int timestamp;
+        private final String description;
         private String senderIBAN;
         private String receiverIBAN;
         private String amount;
@@ -43,72 +42,137 @@ public class TransactionInput {
         private List<String> involvedAccounts;
         private String error;
 
-        public TransactionInputBuilder(String transactionType, int timestamp, String description) {
+        public TransactionInputBuilder(final String transactionType, final int timestamp,
+                                       final String description) {
             this.transactionType = transactionType;
             this.timestamp = timestamp;
             this.description = description;
         }
 
-        public TransactionInputBuilder setError(String error) {
+        /**
+         *
+         * @param error
+         * @return
+         */
+        public TransactionInputBuilder setError(final String error) {
             this.error = error;
             return this;
         }
 
-        public TransactionInputBuilder setInvolvedAccounts(List<String> involvedAccounts) {
+        /**
+         *
+         * @param involvedAccounts
+         * @return
+         */
+        public TransactionInputBuilder setInvolvedAccounts(final List<String> involvedAccounts) {
             this.involvedAccounts = involvedAccounts;
             return this;
         }
 
-        public TransactionInputBuilder setCurrency(String currency) {
+        /**
+         *
+         * @param currency
+         * @return
+         */
+        public TransactionInputBuilder setCurrency(final String currency) {
             this.currency = currency;
             return this;
         }
 
-        public TransactionInputBuilder setSenderIBAN(String senderIBAN) {
+        /**
+         *
+         * @param senderIBAN
+         * @return
+         */
+        public TransactionInputBuilder setSenderIBAN(final String senderIBAN) {
             this.senderIBAN = senderIBAN;
             return this;
         }
 
-        public TransactionInputBuilder setReceiverIBAN(String receiverIBAN) {
+        /**
+         *
+         * @param receiverIBAN
+         * @return
+         */
+        public TransactionInputBuilder setReceiverIBAN(final String receiverIBAN) {
             this.receiverIBAN = receiverIBAN;
             return this;
         }
 
-        public TransactionInputBuilder setAmount(String amount) {
+        /**
+         *
+         * @param amount
+         * @return
+         */
+        public TransactionInputBuilder setAmount(final String amount) {
             this.amount = amount;
             return this;
         }
 
-        public TransactionInputBuilder setTransferType(String transferType) {
+        /**
+         *
+         * @param transferType
+         * @return
+         */
+        public TransactionInputBuilder setTransferType(final String transferType) {
             this.transferType = transferType;
             return this;
         }
 
-        public TransactionInputBuilder setCardHolder(String cardHolder) {
+        /**
+         *
+         * @param cardHolder
+         * @return
+         */
+        public TransactionInputBuilder setCardHolder(final String cardHolder) {
             this.cardHolder = cardHolder;
             return this;
         }
 
-        public TransactionInputBuilder setAccount(String account) {
+        /**
+         *
+         * @param account
+         * @return
+         */
+        public TransactionInputBuilder setAccount(final String account) {
             this.account = account;
             return this;
         }
 
-        public TransactionInputBuilder setCard(String card) {
+        /**
+         *
+         * @param card
+         * @return
+         */
+        public TransactionInputBuilder setCard(final String card) {
             this.card = card;
             return this;
         }
 
-        public TransactionInputBuilder setCommerciant(String commerciant) {
+        /**
+         *
+         * @param commerciant
+         * @return
+         */
+        public TransactionInputBuilder setCommerciant(final String commerciant) {
             this.commerciant = commerciant;
             return this;
         }
 
-        public TransactionInputBuilder setRealAmount(double realAmount) {
+        /**
+         *
+         * @param realAmount
+         * @return
+         */
+        public TransactionInputBuilder setRealAmount(final double realAmount) {
             this.realAmount = realAmount;
             return this;
         }
 
+        /**
+         *
+         * @return
+         */
         public TransactionInput build() {
             return new TransactionInput(this);
         }

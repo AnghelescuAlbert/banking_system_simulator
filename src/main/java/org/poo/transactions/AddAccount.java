@@ -6,9 +6,9 @@ import lombok.NoArgsConstructor;
 
 @Data
 @NoArgsConstructor
-public class AddAccount extends Transaction {
+public final class AddAccount extends Transaction {
 
-    public AddAccount(TransactionInput input) {
+    public AddAccount(final TransactionInput input) {
         super(input);
 
     }

@@ -1,13 +1,20 @@
 package org.poo.generator;
+import org.poo.user.User;
 
-import java.util.List;
+public final class Generator {
+    private Generator() {
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import org.poo.accounts.*;
-import org.poo.user.*;
+    }
 
-public class Generator {
-    public static User generateUser(String firstName, String lastName, String email) {
+    /**
+     *
+     * @param firstName first name of the user
+     * @param lastName last name of the user
+     * @param email email of the user
+     * @return the user
+     */
+    public static User generateUser(final String firstName, final String lastName,
+                                    final String email) {
         return new User.UserBuilder(lastName, firstName, email)
                 .build();
     }

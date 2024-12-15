@@ -6,11 +6,11 @@ import org.poo.user.User;
 
 import java.util.ArrayList;
 
-public class AddFunds implements Command {
+public final class AddFunds implements Command {
     private final CommandInput commandInput;
     private final ArrayList<User> users;
 
-    public AddFunds(CommandInput commandInput, ArrayList<User> users) {
+    public AddFunds(final CommandInput commandInput, final ArrayList<User> users) {
         this.commandInput = commandInput;
         this.users = users;
     }

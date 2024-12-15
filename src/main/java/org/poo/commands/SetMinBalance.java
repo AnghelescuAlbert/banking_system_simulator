@@ -6,11 +6,12 @@ import org.poo.user.User;
 
 import java.util.ArrayList;
 
-public class SetMinBalance implements Command {
+public final class SetMinBalance implements Command {
     private final CommandInput commandInput;
     private final ArrayList<User> users;
 
-    public SetMinBalance(CommandInput commandInput, ArrayList<User> users) {
+    public SetMinBalance(final CommandInput commandInput,
+                         final ArrayList<User> users) {
         this.commandInput = commandInput;
         this.users = users;
     }

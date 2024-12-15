@@ -10,20 +10,18 @@ import org.poo.payments.Commerciant;
 import org.poo.payments.Payment;
 import org.poo.user.User;
 
-import java.nio.charset.StandardCharsets;
-import java.util.Collections;
 import java.util.Comparator;
-
 import java.util.ArrayList;
 import java.util.List;
 
-public class SpendingReport implements Command {
+public final class SpendingReport implements Command {
     private final ArrayNode output;
     private final ObjectMapper objectMapper;
     private final CommandInput commandInput;
     private final List<User> users;
 
-    public SpendingReport(ArrayNode output, ObjectMapper objectMapper, CommandInput commandInput, List<User> users) {
+    public SpendingReport(final ArrayNode output, final ObjectMapper objectMapper,
+                          final CommandInput commandInput, final List<User> users) {
         this.output = output;
         this.objectMapper = objectMapper;
         this.commandInput = commandInput;
@@ -39,8 +37,9 @@ public class SpendingReport implements Command {
         ArrayNode transactionsNode = objectMapper.createArrayNode();
         for (User user : users) {
             for (Account account : user.getAccounts()) {
-                if (account.getIBAN().equals(commandInput.getAccount()) && account.getType().equals("classic")) {
-                    outputNode.put("IBAN", account.getIBAN());
+                if (account.getIBan().equals(commandInput.getAccount())
+                        && account.getType().equals("classic")) {
+                    outputNode.put("IBAN", account.getIBan());
                     outputNode.put("balance", account.getBalance());
                     outputNode.put("currency", account.getCurrency());
                     for (Payment transaction : account.getPaymentHistory()) {
@@ -49,20 +48,23 @@ public class SpendingReport implements Command {
                             transactionsNode.add(objectMapper.valueToTree(transaction));
                             boolean found = false;
                             for (Commerciant commerciant : commerciants) {
-                                if (commerciant.getCommerciant().equals(transaction.getCommerciant())) {
+                                if (commerciant.getCommerciant().equals(
+                                        transaction.getCommerciant())) {
                                     commerciant.addToTotal(transaction.getAmount());
                                     found = true;
                                     break;
                                 }
                             }
                             if (!found) {
-                                Commerciant commerciant = new Commerciant(transaction.getCommerciant());
+                                Commerciant commerciant =
+                                        new Commerciant(transaction.getCommerciant());
                                 commerciant.addToTotal(transaction.getAmount());
                                 commerciants.add(commerciant);
                             }
                         }
                     }
-                    commerciants.sort(Comparator.comparing(commerciant -> commerciant.getCommerciant().charAt(0)));
+                    commerciants.sort(Comparator.comparing(commerciant ->
+                            commerciant.getCommerciant().charAt(0)));
                     ArrayNode commerciantsNode = objectMapper.createArrayNode();
                     for (Commerciant commerciant : commerciants) {
                         commerciantsNode.add(objectMapper.valueToTree(commerciant));
@@ -72,9 +74,10 @@ public class SpendingReport implements Command {
                     rootNode.set("output", outputNode);
                     output.add(rootNode);
                     return;
-                } else if (account.getIBAN().equals(commandInput.getAccount())
+                } else if (account.getIBan().equals(commandInput.getAccount())
                         && account.getType().equals("savings")) {
-                    outputNode.put("error", "This kind of report is not supported for a saving account");
+                    outputNode.put("error", "This kind of report is not "
+                            + "supported for a saving account");
                     rootNode.set("output", outputNode);
                     output.add(rootNode);
                     return;

@@ -8,14 +8,14 @@ import java.util.List;
 
 @Data
 @NoArgsConstructor
-public class SplitPaymentError extends Transaction {
+public final class SplitPaymentError extends Transaction {
     @JsonProperty("amount")
     private double realAmount;
     private List<String> involvedAccounts;
     private String currency;
     private String error;
 
-    public SplitPaymentError(TransactionInput input) {
+    public SplitPaymentError(final TransactionInput input) {
         super(input);
         involvedAccounts = input.getInvolvedAccounts();
         currency = input.getCurrency();

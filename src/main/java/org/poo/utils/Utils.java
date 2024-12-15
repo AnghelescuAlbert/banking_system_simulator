@@ -62,7 +62,14 @@ public final class Utils {
         cardRandom = new Random(CARD_SEED);
     }
 
-    public static void outputCardNotFound(ArrayNode output, ObjectMapper objectMapper, CommandInput commandInput) {
+    /**
+     *
+     * @param output
+     * @param objectMapper
+     * @param commandInput
+     */
+    public static void outputCardNotFound(final ArrayNode output, final ObjectMapper objectMapper,
+                                          final CommandInput commandInput) {
         ObjectNode rootNode = objectMapper.createObjectNode();
         rootNode.put("command", commandInput.getCommand());
         rootNode.put("timestamp", commandInput.getTimestamp());
@@ -73,8 +80,15 @@ public final class Utils {
         output.add(rootNode);
     }
 
-    public static void outputNotSavingsAccount(ArrayNode output, ObjectMapper objectMapper,
-                                               CommandInput commandInput) {
+    /**
+     *
+     * @param output
+     * @param objectMapper
+     * @param commandInput
+     */
+    public static void outputNotSavingsAccount(final ArrayNode output,
+                                               final ObjectMapper objectMapper,
+                                               final CommandInput commandInput) {
         ObjectNode rootNode = objectMapper.createObjectNode();
         rootNode.put("command", commandInput.getCommand());
         rootNode.put("timestamp", commandInput.getTimestamp());

@@ -5,13 +5,13 @@ import lombok.NoArgsConstructor;
 
 @Data
 @NoArgsConstructor
-public class Card {
+public final class Card {
     private String cardNumber;
     private String status;
     @JsonIgnore
     private boolean isOneTimeCard;
 
-    public Card(String cardNumber, String status, boolean isOneTimeCard) {
+    public Card(final String cardNumber, final String status, final boolean isOneTimeCard) {
         this.cardNumber = cardNumber;
         this.status = status;
         this.isOneTimeCard = isOneTimeCard;

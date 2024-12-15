@@ -7,10 +7,14 @@ import com.fasterxml.jackson.databind.node.ArrayNode;
 import org.poo.ExchangeRateGraph;
 import org.poo.checker.Checker;
 import org.poo.checker.CheckerConstants;
-import org.poo.fileio.*;
+import org.poo.commands.Command;
+import org.poo.commands.CommandFactory;
+import org.poo.fileio.CommandInput;
+import org.poo.fileio.ExchangeInput;
+import org.poo.fileio.ObjectInput;
+import org.poo.fileio.UserInput;
 import org.poo.user.User;
 import org.poo.generator.Generator;
-import org.poo.commands.*;
 import org.poo.utils.Utils;
 
 import java.io.File;
@@ -83,20 +87,22 @@ public final class Main {
         ArrayList<User> users = new ArrayList<>();
 
         for (UserInput userInput : inputData.getUsers()) {
-            users.add(Generator.generateUser(userInput.getFirstName(), userInput.getLastName(),
-                    userInput.getEmail()));
+            users.add(Generator.generateUser(userInput.getFirstName(),
+                    userInput.getLastName(), userInput.getEmail()));
         }
         ArrayNode output = objectMapper.createArrayNode();
 
         ExchangeRateGraph graph = new ExchangeRateGraph();
 
         for (ExchangeInput exchangeInput : inputData.getExchangeRates()) {
-            graph.addExchangeRate(exchangeInput.getFrom(), exchangeInput.getTo(), exchangeInput.getRate());
+            graph.addExchangeRate(exchangeInput.getFrom(), exchangeInput.getTo(),
+                    exchangeInput.getRate());
         }
 
         CommandFactory cmdFactory = new CommandFactory();
         for (CommandInput commandInput : inputData.getCommands()) {
-            Command command = cmdFactory.getCommand(output, objectMapper, commandInput, users, graph);
+            Command command = cmdFactory.getCommand(output, objectMapper, commandInput,
+                    users, graph);
             if (command != null) {
                 command.execute();
             }

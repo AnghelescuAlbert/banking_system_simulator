@@ -1,9 +1,8 @@
 package org.poo.accounts;
 
-import java.util.List;
 
-public class SavingsAccount extends Account {
-    public SavingsAccount(String iban, double balance, String currency) {
+public final class SavingsAccount extends Account {
+    public SavingsAccount(final String iban, final double balance, final String currency) {
         super(iban, balance, currency);
     }
 

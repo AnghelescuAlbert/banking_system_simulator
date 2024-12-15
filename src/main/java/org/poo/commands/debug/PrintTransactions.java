@@ -10,14 +10,14 @@ import org.poo.user.User;
 
 import java.util.ArrayList;
 
-public class PrintTransactions implements Command {
+public final class PrintTransactions implements Command {
     private final CommandInput commandInput;
     private final ArrayNode output;
     private final ObjectMapper objectMapper;
     private final ArrayList<User> users;
 
-    public PrintTransactions(ArrayNode output, ObjectMapper objectMapper, CommandInput commandInput,
-                             ArrayList<User> users) {
+    public PrintTransactions(final ArrayNode output, final ObjectMapper objectMapper,
+                             final CommandInput commandInput, final ArrayList<User> users) {
         this.commandInput = commandInput;
         this.output = output;
         this.objectMapper = objectMapper;
