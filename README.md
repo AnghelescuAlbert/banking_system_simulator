@@ -6,8 +6,9 @@ A Java backend that simulates a bank: it reads users, exchange rates and command
 runs them, and writes the results back as JSON.
 
 Built as a university Object-Oriented Programming assignment (phase one). The course provided
-the project scaffold: the test checker, the input classes, the IBAN/card number generators and a
-starting `Main`. The banking domain (accounts, cards, commands, transactions, currency conversion)
+the project scaffold: the test checker and its 20 reference scenarios, the input classes, the
+IBAN/card number generators and a starting `Main`. The banking domain (accounts, cards, commands,
+transactions, currency conversion)
 is my implementation.
 
 ## Features
