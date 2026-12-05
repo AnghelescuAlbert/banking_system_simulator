@@ -1,11 +1,11 @@
 # J. POO Morgan: Banking System Simulator
 
-[![tests](https://github.com/AnghelescuAlbert/oop-phase1/actions/workflows/tests.yml/badge.svg)](https://github.com/AnghelescuAlbert/oop-phase1/actions/workflows/tests.yml)
+[![tests](https://github.com/AnghelescuAlbert/banking_system_simulator/actions/workflows/tests.yml/badge.svg)](https://github.com/AnghelescuAlbert/banking_system_simulator/actions/workflows/tests.yml)
 
 A Java backend that simulates a bank: it reads users, exchange rates and commands from JSON,
 runs them, and writes the results back as JSON.
 
-Built as a university Object-Oriented Programming assignment (phase one). The course provided
+Built as a university Object-Oriented Programming assignment. The course provided
 the project scaffold: the test checker and its 20 reference scenarios, the input classes, the
 IBAN/card number generators and a starting `Main`. The banking domain (accounts, cards, commands,
 transactions, currency conversion)
@@ -41,7 +41,7 @@ Requires JDK 21 and Maven. From the repository root:
 
 ```bash
 mvn package
-java -jar target/j-poo-morgan-phase-one-1.0-SNAPSHOT-jar-with-dependencies.jar
+java -jar target/*-jar-with-dependencies.jar
 ```
 
 This runs the scenarios in `input/`, writes to `result/` and compares them with `ref/`.
