@@ -1,21 +1,46 @@
-# My implementation
-### Users
-I begin with generating the users with the builder design pattern.
-Each user contains: firstName, lastName, a list of accounts, and a list of transactions
-where I keep track of the transactions for the printTransactions command.
-### Accounts
-Each account contains: a list of cards, a list of transactions (I need a list of transactions
-for each account because when calling the "report" command we need a way to access the transactions
-of each account), paymentHistory for the "spendingsReport" command where I need to keep track
-only for the online payments. The Account class is abstract because I don't want to initialize
-the class, but initialize a ClassicAccount or a SavingsAccount.
-I am generating the Account objects with a factory design pattern.
-### Commands
-I am using the command and factory design patterns for the command parsing like this:
-In the input we receive the type of the command (printUsers, payOnline etc.) and based on this 
-we build the required class and then execute the command. Each command class implemented the Command
-interface, encapsulating the logic specified to that operation.
+# J. POO Morgan: Banking System Simulator
 
-### Transactions
-Similar to the commands workflow, I used the factory design pattern to modularize each transaction
-type.
+[![tests](https://github.com/AnghelescuAlbert/oop-phase1/actions/workflows/tests.yml/badge.svg)](https://github.com/AnghelescuAlbert/oop-phase1/actions/workflows/tests.yml)
+
+A Java backend that simulates a bank: it reads users, exchange rates and commands from JSON,
+runs them, and writes the results back as JSON.
+
+Built as a university Object-Oriented Programming assignment (phase one). The course provided
+the project scaffold: the test checker, the input classes, the IBAN/card number generators and a
+starting `Main`. The banking domain (accounts, cards, commands, transactions, currency conversion)
+is my implementation.
+
+## Features
+
+- Classic and savings accounts, with adding funds and account deletion
+- Regular and one-time cards (a one-time card is replaced after each payment)
+- Online payments, money transfers and split payments
+- Automatic currency conversion, including through intermediate currencies
+- Minimum balance and card freezing
+- Transaction history, account reports and spending reports per merchant
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[JSON input] --> B[CommandFactory] --> C[Command] --> D[Users, accounts, cards] --> E[JSON output]
+    F[ExchangeRateGraph] --> C
+```
+
+- **Command + Factory:** each operation is its own class, created from the command name
+- **Factory:** also used for account and transaction types
+- **Builder:** constructs users and transaction data
+- **Graph search:** exchange rates form a weighted graph (JGraphT), and Dijkstra finds a conversion path
+
+**Tech:** Java 21, Maven, Jackson, Lombok, JGraphT
+
+## Run
+
+Requires JDK 21 and Maven. From the repository root:
+
+```bash
+mvn package
+java -jar target/j-poo-morgan-phase-one-1.0-SNAPSHOT-jar-with-dependencies.jar
+```
+
+This runs the scenarios in `input/`, writes to `result/` and compares them with `ref/`.
